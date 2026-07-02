@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YTGrab - Premium YouTube Downloader</title>
+  <meta name="description" content="Download YouTube videos in 4K, Full HD, and more. Convert to MP4, WebM, MKV, or extract audio. Fast, free, and premium quality.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Animated Background Orbs -->
+  <div id="bgOrbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+  </div>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <a href="/" class="logo" aria-label="YTGrab Home">
+          <svg class="logo-icon" width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="4" width="20" height="16" rx="4" fill="url(#logoGrad)"/>
+            <polygon points="10,8 10,16 16,12" fill="white"/>
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="24" y2="24">
+                <stop offset="0%" stop-color="#ff0844"/>
+                <stop offset="100%" stop-color="#ff6b35"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="logo-text">YTGrab</span>
+        </a>
+        <span class="tagline">Premium YouTube Downloader</span>
+      </div>
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1 class="hero-title">Download <span class="gradient-text">YouTube</span> Videos</h1>
+      <p class="hero-subtitle">4K, Full HD, Audio, Subtitles — All in One Place</p>
+
+      <div class="input-group">
+        <input type="url" id="urlInput" class="url-input" placeholder="Paste YouTube URL here..." autocomplete="off" spellcheck="false">
+        <button id="pasteBtn" class="btn-icon" aria-label="Paste from clipboard" title="Paste from clipboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+        </button>
+        <button id="analyzeBtn" class="btn-primary" aria-label="Analyze video">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <span>Analyze</span>
+        </button>
+        <div id="loadingSpinner" class="spinner hidden" aria-label="Loading"></div>
+      </div>
+    </section>
+
+    <!-- Error Display -->
+    <div id="errorDisplay" class="error-display hidden">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="15" y1="9" x2="9" y2="15"/>
+        <line x1="9" y1="9" x2="15" y2="15"/>
+      </svg>
+      <span id="errorText"></span>
+    </div>
+
+    <!-- Video Info Card -->
+    <section id="videoInfo" class="video-info hidden">
+      <div class="video-info-inner">
+        <div class="video-thumbnail-wrap">
+          <img id="videoThumbnail" class="video-thumbnail" src="" alt="Video thumbnail">
+        </div>
+        <div class="video-details">
+          <h2 id="videoTitle" class="video-title"></h2>
+          <div class="video-channel">
+            <div class="channel-icon-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <span id="videoChannel" class="channel-name"></span>
+          </div>
+          <div class="video-stats">
+            <div class="stat">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span id="videoDuration"></span>
+            </div>
+            <div class="stat-divider">•</div>
+            <div class="stat">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <span id="videoViews"></span>
+            </div>
+            <div class="stat-divider">•</div>
+            <div class="stat">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <span id="videoDate"></span>
+            </div>
+          </div>
+          <div class="video-description">
+            <p id="videoDescription" class="description-text"></p>
+            <button id="descToggle" class="desc-toggle hidden">Show more</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Options Panel -->
+    <section id="downloadOptions" class="download-options hidden">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="video">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="23 7 16 12 23 17 23 7"/>
+            <rect x="1" y="5" width="15" height="14" rx="2"/>
+          </svg>
+          <span>Video</span>
+        </button>
+        <button class="tab-btn" data-tab="audio">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+          <span>Audio</span>
+        </button>
+        <button class="tab-btn" data-tab="subtitles">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M7 15h4M15 15h2M7 11h2M13 11h4"/>
+          </svg>
+          <span>Subtitles</span>
+        </button>
+        <button class="tab-btn" data-tab="advanced">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Advanced</span>
+        </button>
+      </div>
+
+      <!-- Video Tab -->
+      <div id="tabVideo" class="tab-panel active">
+        <div class="option-group">
+          <label class="option-label">Format</label>
+          <div id="videoFormats" class="format-pills">
+            <button class="pill selected" data-format="mp4">MP4</button>
+            <button class="pill" data-format="webm">WebM</button>
+            <button class="pill" data-format="flv">FLV</button>
+            <button class="pill" data-format="mkv">MKV</button>
+          </div>
+        </div>
+        <div class="option-group">
+          <label class="option-label">Quality</label>
+          <div id="qualityGrid" class="quality-grid">
+            <div class="quality-card" data-quality="2160">
+              <span class="quality-badge ultra">ULTRA</span>
+              <div class="quality-name">4K</div>
+              <div class="quality-resolution">2160p</div>
+              <div class="quality-size" data-quality-size="2160">~2.5 GB</div>
+            </div>
+            <div class="quality-card selected" data-quality="1080">
+              <span class="quality-badge recommended">RECOMMENDED</span>
+              <div class="quality-name">Full HD</div>
+              <div class="quality-resolution">1080p</div>
+              <div class="quality-size" data-quality-size="1080">~800 MB</div>
+            </div>
+            <div class="quality-card" data-quality="720">
+              <div class="quality-name">HD</div>
+              <div class="quality-resolution">720p</div>
+              <div class="quality-size" data-quality-size="720">~500 MB</div>
+            </div>
+            <div class="quality-card" data-quality="480">
+              <div class="quality-name">SD</div>
+              <div class="quality-resolution">480p</div>
+              <div class="quality-size" data-quality-size="480">~250 MB</div>
+            </div>
+            <div class="quality-card" data-quality="360">
+              <div class="quality-name">Low</div>
+              <div class="quality-resolution">360p</div>
+              <div class="quality-size" data-quality-size="360">~150 MB</div>
+            </div>
+          </div>
+        </div>
+        <div class="option-group toggle-row">
+          <label class="option-label" for="compressedToggle">Compressed (smaller file)</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="compressedToggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Audio Tab -->
+      <div id="tabAudio" class="tab-panel">
+        <div class="option-group">
+          <label class="option-label">Audio Format</label>
+          <div id="audioFormats" class="format-pills">
+            <button class="pill selected" data-format="aac">AAC</button>
+            <button class="pill" data-format="mp3">MP3</button>
+            <button class="pill" data-format="opus">Opus</button>
+            <button class="pill" data-format="flac">FLAC</button>
+          </div>
+        </div>
+        <div class="option-group">
+          <label class="option-label">Audio Quality</label>
+          <div id="audioQualities" class="format-pills">
+            <button class="pill" data-quality="320">High (320kbps)</button>
+            <button class="pill selected" data-quality="192">Medium (192kbps)</button>
+            <button class="pill" data-quality="128">Low (128kbps)</button>
+          </div>
+        </div>
+        <div class="option-group">
+          <label class="option-label">Audio Tracks</label>
+          <div id="audioTracks" class="tracks-list">
+            <p class="empty-state">Analyze a video to see available audio tracks</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtitles Tab -->
+      <div id="tabSubtitles" class="tab-panel">
+        <div class="option-group">
+          <label class="option-label">Subtitle Type</label>
+          <div id="subtitleTypes" class="format-pills">
+            <button class="pill selected" data-type="manual">Manual</button>
+            <button class="pill" data-type="auto">Auto-generated</button>
+          </div>
+        </div>
+        <div class="option-group">
+          <label class="option-label">Format</label>
+          <div id="subtitleFormats" class="format-pills">
+            <button class="pill selected" data-format="srt">SRT</button>
+            <button class="pill" data-format="vtt">VTT</button>
+          </div>
+        </div>
+        <div class="option-group">
+          <label class="option-label">Available Languages</label>
+          <div id="subtitleList" class="subtitle-list">
+            <p class="empty-state">Analyze a video to see available subtitles</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Advanced Tab -->
+      <div id="tabAdvanced" class="tab-panel">
+        <div class="option-group toggle-row">
+          <label class="option-label" for="mergeAudioToggle">Merge Audio + Video</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="mergeAudioToggle" checked>
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="option-group toggle-row">
+          <label class="option-label" for="embedSubsToggle">Embed Subtitles</label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="embedSubsToggle">
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+        <div class="option-group">
+          <label class="option-label" for="customFilename">Custom Filename</label>
+          <input type="text" id="customFilename" class="text-input" placeholder="Leave empty for default filename">
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="downloadSection" class="download-section hidden">
+      <button id="downloadBtn" class="btn-download">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>Download Now</span>
+      </button>
+
+      <div id="progressContainer" class="progress-container hidden">
+        <div class="progress-header">
+          <span id="progressPercent" class="progress-percent">0%</span>
+          <span id="progressStatus" class="progress-status">Preparing...</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="progress-stats">
+          <div class="progress-stat">
+            <span class="stat-label">Speed</span>
+            <span id="progressSpeed" class="stat-value">—</span>
+          </div>
+          <div class="progress-stat">
+            <span class="stat-label">ETA</span>
+            <span id="progressETA" class="stat-value">—</span>
+          </div>
+          <div class="progress-stat">
+            <span class="stat-label">Size</span>
+            <span id="progressSize" class="stat-value">—</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="cancelBtn" class="btn-cancel hidden">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="15" y1="9" x2="9" y2="15"/>
+          <line x1="9" y1="9" x2="15" y2="15"/>
+        </svg>
+        <span>Cancel Download</span>
+      </button>
+    </section>
+
+    <!-- Download History -->
+    <section id="historySection" class="history-section">
+      <div class="section-header">
+        <h2 class="section-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Recent Downloads
+        </h2>
+        <button id="clearHistoryBtn" class="btn-text">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          </svg>
+          <span>Clear All</span>
+        </button>
+      </div>
+      <div id="historyList" class="history-list">
+        <div class="empty-state">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.3">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <p>No downloads yet</p>
+          <p class="empty-hint">Your download history will appear here</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2026 YTGrab. For personal use only.</p>
+      <p class="footer-disclaimer">This tool is for downloading content you have the right to access. Respect copyright laws.</p>
+    </footer>
+
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

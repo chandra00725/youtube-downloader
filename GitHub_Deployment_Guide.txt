@@ -1,0 +1,114 @@
+===============================================================================
+     YTGrab - YouTube Downloader | GitHub Deployment Guide
+===============================================================================
+
+Follow these steps one by one to deploy your project to GitHub.
+
+
+===============================================================================
+  STEP 1: Check if Git is Installed
+===============================================================================
+
+Open PowerShell and type:
+
+    git --version
+
+If you see a version number (e.g., git version 2.x.x), Git is installed.
+If NOT installed, download from: https://git-scm.com/
+Or run this in PowerShell:
+
+    winget install Git.Git
+
+>>> After installing Git, CLOSE and REOPEN PowerShell. <<<
+
+
+===============================================================================
+  STEP 2: Configure Git (First Time Only)
+===============================================================================
+
+Set your name and email (use the same email as your GitHub account):
+
+    git config --global user.name "Your Name"
+    git config --global user.email "your-email@example.com"
+
+Example:
+    git config --global user.name "Chandra Tudu"
+    git config --global user.email "chandra@gmail.com"
+
+
+===============================================================================
+  STEP 3: Create a GitHub Repository
+===============================================================================
+
+1. Open your browser and go to: https://github.com/new
+
+2. Fill in the details:
+   - Repository name:   youtube-downloader
+   - Description:       Premium YouTube Video Downloader
+   - Visibility:        Public (or Private)
+
+3. IMPORTANT - Do NOT check these boxes:
+   [x] Do NOT check "Add a README file"
+   [x] Do NOT check "Add .gitignore"
+   [x] Do NOT check "Choose a license"
+   (We already have all these files in our project)
+
+4. Click the green "Create repository" button
+
+5. COPY the repository URL from the next page, it looks like:
+   https://github.com/YOUR_USERNAME/youtube-downloader.git
+
+
+===============================================================================
+  STEP 4: Push Your Project to GitHub
+===============================================================================
+
+Open PowerShell and run these commands ONE BY ONE:
+
+Command 1 - Go to project folder:
+    cd C:\Users\arsif.DESKTOP-3OQK54A\youtube-downloader
+
+Command 2 - Initialize Git:
+    git init
+
+Command 3 - Add all files:
+    git add .
+
+Command 4 - Create first commit:
+    git commit -m "Initial commit - YTGrab YouTube Downloader v1.0.0"
+
+Command 5 - Set branch name to main:
+    git branch -M main
+
+Command 6 - Connect to GitHub (REPLACE YOUR_USERNAME with your GitHub username):
+    git remote add origin https://github.com/YOUR_USERNAME/youtube-downloader.git
+
+Command 7 - Push to GitHub:
+    git push -u origin main
+
+
+NOTE: When you run "git push" for the first time, a browser window
+will open asking you to sign in to GitHub. Just sign in and authorize.
+
+
+===============================================================================
+  STEP 5: Verify Your Deployment
+===============================================================================
+
+1. Open your browser
+2. Go to: https://github.com/YOUR_USERNAME/youtube-downloader
+3. You should see all your project files with a beautiful README
+
+
+===============================================================================
+  DONE! Your project is now on GitHub!
+===============================================================================
+
+For future updates, run these 3 commands:
+
+    cd C:\Users\arsif.DESKTOP-3OQK54A\youtube-downloader
+    git add .
+    git commit -m "Describe your changes"
+    git push
+
+===============================================================================
